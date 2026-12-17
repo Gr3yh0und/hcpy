@@ -1,4 +1,4 @@
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ARG BASHIO_VERSION="v0.16.2"
 ARG BASHIO_SHA256="d0f0c780c4badd103c00c572b1bf9645520d15a8a8070d6e3d64e35cb9f583aa"
@@ -9,9 +9,10 @@ COPY requirements.txt ./
 
 RUN apt-get update && \
   apt-get install -y --no-install-recommends curl tar gcc jq python3-dev libxml2-dev libxslt-dev && \
-  pip3 install -r requirements.txt && \
+  pip3 install --no-cache-dir -r requirements.txt && \
   apt-get remove -y gcc python3-dev && \
   apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/* \
     && curl -J -L -o /tmp/bashio.tar.gz \
         "https://github.com/hassio-addons/bashio/archive/${BASHIO_VERSION}.tar.gz" \
     && echo "${BASHIO_SHA256} /tmp/bashio.tar.gz" | sha256sum --check \
@@ -24,6 +25,9 @@ RUN apt-get update && \
 
 COPY hc2mqtt.py hc-login.py HADiscovery.py HCDevice.py HCSocket.py HCxml2json.py run.sh discovery.yaml utils.py ./
 
-RUN chmod a+x ./run.sh
+RUN chmod a+x ./run.sh \
+  && useradd --system --uid 1000 --no-create-home --shell /usr/sbin/nologin app
+
+USER 1000:1000
 
 CMD ["./run.sh"]

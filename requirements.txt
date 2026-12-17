@@ -1,11 +1,18 @@
-bs4
-requests
-pycryptodome
-websocket-client
-paho.mqtt==1.6.1
-lxml
-click
-click-config-file
-requests
-sslpsk; python_version < '3.13'
-pyyaml
+beautifulsoup4==4.15.0
+bs4==0.0.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+click-config-file==0.6.0
+configobj==5.0.9
+idna==3.22
+lxml==6.2.1
+paho-mqtt==1.6.1
+pycryptodome==4.8.0
+PyYAML==6.0.5
+requests==2.34.2
+soupsieve==4.1.5
+sslpsk==1.0.0; python_version < '3.13'
+typing_extensions==4.16.0
+urllib3==2.8.1
+websocket-client==1.9.2
