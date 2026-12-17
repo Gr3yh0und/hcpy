@@ -69,7 +69,7 @@ Input state:eXVblah
 or
 
 ```bash
-docker-compose -f compose.yaml build
+docker-compose -f compose.yaml build --pull
 docker-compose -f compose.yaml run app /app/hc-login.py config/devices.json
 ```
 

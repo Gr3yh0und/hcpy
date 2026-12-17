@@ -1,0 +1,21 @@
+# Dependabot (home-lab image standard, WEBAPP_PROJECT_STANDARD 12A). Weekly PRs.
+version: 2
+updates:
+  - package-ecosystem: "docker"            # Dockerfile base image
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+  - package-ecosystem: "pip"               # requirements.txt
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+  - package-ecosystem: "github-actions"    # .github/workflows
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
