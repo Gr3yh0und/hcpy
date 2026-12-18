@@ -8,8 +8,10 @@ WORKDIR /app
 COPY requirements.txt ./
 
 RUN apt-get update && \
+  apt-get -y --no-install-recommends upgrade && \
   apt-get install -y --no-install-recommends curl tar gcc jq python3-dev libxml2-dev libxslt-dev && \
   pip3 install --no-cache-dir -r requirements.txt && \
+  pip3 uninstall -y pip && \
   apt-get remove -y gcc python3-dev && \
   apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/* \
